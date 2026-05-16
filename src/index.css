@@ -1,0 +1,371 @@
+/* Global Styles - Mundial 2026 */
+:root {
+  --neon-cyan: #00f3ff;
+  --neon-purple: #bc13fe;
+  --neon-pink: #ff0055;
+  --bg-dark: #020205;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(0, 243, 255, 0.2);
+  --text-primary: #e0fbfc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-dark);
+  /* Fondo de rejilla futurista */
+  background-image: 
+    linear-gradient(var(--glass-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Encabezado */
+.app-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+.main-title {
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+  margin-bottom: 0.5rem;
+}
+
+/* Tarjetas de Grupos */
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.group-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.group-card:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.15);
+  transform: translateY(-5px);
+}
+
+.group-header {
+  border-bottom: 2px solid var(--neon-purple);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.group-name {
+  color: var(--neon-purple);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Banderas */
+.flag {
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.2s;
+}
+
+.flag-small { width: 30px; height: 20px; }
+.flag-medium { width: 60px; height: 40px; }
+.flag-large { 
+  width: 120px; 
+  height: 80px;
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* Tablas de Posiciones */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.standings-table th {
+  color: var(--neon-cyan);
+  text-align: left;
+  padding: 8px;
+  text-transform: uppercase;
+}
+
+.standings-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.team-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+/* Partidos */
+.match-container {
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.match-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  background: rgba(188, 19, 254, 0.1);
+  border: 1px solid var(--glass-border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.match-datetime {
+  font-weight: bold;
+}
+
+.match-venue {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: 0 0 8px 8px;
+  border-left: 3px solid transparent;
+}
+
+.team-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.team-display.align-right {
+  flex-direction: row-reverse;
+}
+
+.match-row:hover {
+  background: rgba(255,255,255,0.05);
+  border-left-color: var(--neon-cyan);
+}
+
+.score-inputs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.score-input {
+  width: 40px;
+  height: 30px;
+  background: #000;
+  border: 1px solid var(--glass-border);
+  color: var(--neon-cyan);
+  text-align: center;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.score-input:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Navegación por Tabs */
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tab-btn.active {
+  background: var(--neon-cyan);
+  color: #000;
+  box-shadow: 0 0 20px var(--neon-cyan);
+  border-color: transparent;
+}
+
+/* Barra de Progreso */
+.progress-container {
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+  box-shadow: 0 0 10px var(--neon-cyan);
+  transition: width 0.5s ease;
+}
+
+/* Botones */
+.btn-reset {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  border-radius: 5px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+}
+
+.btn-reset:hover {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* Campeón Display */
+.champion-card {
+  text-align: center;
+  padding: 4rem;
+  background: radial-gradient(circle, rgba(188, 19, 254, 0.2) 0%, transparent 70%);
+  border-radius: 30px;
+  border: 2px solid var(--neon-purple);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(188, 19, 254, 0.2); }
+  to { box-shadow: 0 0 40px rgba(188, 19, 254, 0.5); }
+}
+
+.champion-name {
+  font-size: 4rem;
+  margin: 1rem 0;
+  color: #fff;
+  text-shadow: 0 0 20px var(--neon-purple);
+}
+
+/* Animación de fondo */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* Knockout Styles */
+.knockout-matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.knockout-match-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.knockout-match-card:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+}
+
+.knockout-team {
+  padding: 1rem;
+}
+
+.knockout-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.draw-warning {
+  background: rgba(255, 0, 85, 0.1);
+  color: var(--neon-pink);
+  text-align: center;
+  font-size: 0.7rem;
+  padding: 5px;
+  text-transform: uppercase;
+}
+
+#root {
+  min-height: 100vh;
+}
